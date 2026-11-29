@@ -1,0 +1,117 @@
+# iTunes Auto Music Tagger & Importer
+
+Finds recently added `.mp3` / `.m4a` songs (Windows iTunes library or a local folder), looks up
+metadata, artwork, lyrics and composer online, shows a preview, then writes tags only after you approve.
+
+## Start
+
+Double-click **`start_tagger.bat`**.
+
+The first run creates a private `.venv` folder and downloads the required packages (internet needed).
+Later runs start straight away. Requires Python 3.10+ and, for library sync, iTunes for Windows.
+
+For your first try, use preview-only mode, which never modifies audio files:
+
+```powershell
+.\start_tagger.bat --dry-run-only
+```
+
+Manual install instead of the BAT file:
+
+```powershell
+pip install -r requirements.txt
+```
+
+```powershell
+pip install opencc-python-reimplemented
+```
+
+```powershell
+python itunes_auto_music_tagger_importer_phase3A_fixed.py
+```
+
+## Example session
+
+```text
+--- STEP 1: SELECT SOURCE ---
+Choose source (1 or 2): 2
+--- STEP 2: SCOPE BY DATE ADDED ---
+Choose date filter (1-4): 1
+Enter folder path: D:\Music\New
+Include album subfolders recursively? (y/n): y
+Filter by file creation time ONLY (ignore modification time)? (y/n): n
+Skip songs already processed by tagger v4? (y/n): y
+Skip songs that already have BOTH artwork and lyrics? (y/n): n
+Fill EMPTY fields only (protect existing Title/Artist/Album/Artwork)? (y/n): n
+Enable MusicBrainz fallback for missing Composer/Year/Cover? (~2s extra per song) (y/n): y
+Convert Simplified Chinese lyrics to Traditional Chinese (HK/TW)? (y/n): y
+--- STEP 3: SMOKE TEST OR BATCH LIMIT ---
+Choose limit option (1-3): 1
+  ... preview ...
+Your choice: ok
+Proceed with writing tags to these 2 item(s)? (y/n): y
+```
+
+## Approval commands
+
+| Input | Effect |
+| --- | --- |
+| `all` | Apply every item, including low confidence (asks again) |
+| `ok` | Apply only items with confidence >= 70% |
+| `1,3-5` / `all-2,4` | Apply selected items |
+| `3a` / `3b` / `3c` | Switch item 3 to an alternative match |
+| `e3` | Edit a field of item 3 |
+| `c` | Toggle compact preview |
+| `csv` / `html` | Export the preview to `reports/` |
+| `no` | Cancel without modifying files |
+
+## Command-line flags
+
+| Flag | Meaning |
+| --- | --- |
+| `--source {itunes,folder}` | Track source |
+| `--folder PATH` | Folder to scan, including subfolders |
+| `--since VALUE` | `today`, `7d`, `30d` or `YYYY-MM-DD` |
+| `--limit N` | Maximum number of songs |
+| `--fill-empty` | Only fill empty fields |
+| `--no-musicbrainz` | Skip MusicBrainz |
+| `--dry-run-only` | Preview only, modify no audio files |
+| `--list-backups` | List tag backups |
+| `--restore BACKUP_JSON` | Restore tags, lyrics and artwork |
+| `--verbose` | Debug output on screen |
+
+## Environment variables
+
+| Name | Meaning |
+| --- | --- |
+| `ITUNES_LIBRARY_XML` | Custom path to `iTunes Music Library.xml` |
+| `USE_ITUNES_XML=0` | Always scan through iTunes COM |
+| `ITUNES_DISK_CACHE=0` | Disable the 7-day on-disk iTunes search cache |
+| `MUSICBRAINZ_CONTACT` | Contact string sent to MusicBrainz |
+
+To force fresh iTunes results once, delete `itunes_search_cache.json`.
+
+## Files the tool creates
+
+`tag_backups/` (original tags, keep these), `reports/`, `logs/`, `resume_cache.json`,
+`itunes_search_cache.json`.
+
+## Tests
+
+The tests stub all third-party libraries and need no network, iTunes or audio files.
+
+```powershell
+python -m venv .venv-test
+```
+
+```powershell
+.\.venv-test\Scripts\python.exe -m pip install pytest
+```
+
+```powershell
+.\.venv-test\Scripts\python.exe -m pytest tests
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).

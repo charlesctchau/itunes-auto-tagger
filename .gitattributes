@@ -1,0 +1,3 @@
+* text=auto
+# cmd.exe needs CRLF to read labels reliably
+*.bat text eol=crlf

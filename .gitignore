@@ -1,0 +1,25 @@
+# Files created by the tool (contain song lists and local paths)
+tag_backups/
+reports/
+logs/
+resume_cache.json
+itunes_search_cache.json
+.resume_cache.json.*.tmp
+.itunes_search_cache.json.*.tmp
+
+# Python environments and caches
+.venv/
+.venv-test/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Audio files
+*.mp3
+*.m4a
+
+# Local notes and editor / assistant settings
+CLAUDE.md
+.claude/
+.vscode/
+.env

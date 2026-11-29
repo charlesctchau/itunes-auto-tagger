@@ -1,0 +1,10 @@
+requests>=2.28
+mutagen>=1.46
+pywin32>=305; sys_platform == "win32"
+
+# Optional: better Traditional <-> Simplified Chinese matching (start_tagger.bat installs it)
+# opencc-python-reimplemented
+# Optional: artwork dimension inspection
+# Pillow
+# Tests only
+# pytest
