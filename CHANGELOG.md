@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `cloud_art_sync.py` / `cloud_art_sync.bat`: batch re-add covers while songs are not downloaded, with saved
+  progress. The method was confirmed on one song and an iPhone; the batch flow is tested with stand-in iTunes
+  objects only.
+
 ## 2026-11-30
 
 ### Added

@@ -65,6 +65,24 @@ Proceed with writing tags to these 2 item(s)? (y/n): y
 | `csv` / `html` | Export the preview to `reports/` |
 | `no` | Cancel without modifying files |
 
+## Covers not showing on iPhone (iTunes Match / Cloud Library)
+
+A cover changed while a song is downloaded may never reach other devices. Removing and adding it again
+while the song is **not downloaded** does sync. To do this for many songs:
+
+1. In iTunes, select the songs (start with 3 to 5).
+2. Double-click **`cloud_art_sync.bat`** and confirm. Covers are saved first.
+3. In iTunes, select the same songs, right-click, **Remove Download**. Only for songs whose iCloud Status
+   is Matched or Uploaded.
+4. Press Enter. The covers are removed; wait for iTunes to finish syncing, then press Enter again.
+5. **File > Library > Update Cloud Library**, then check your iPhone.
+
+- Run it again to resume an interrupted job. Songs without a saved cover are never changed.
+- Do not delete `tag_backups/cloud_art_*` until you have checked the results.
+- Removing a download deletes the local file. A later download of a Matched song is Apple's copy, so
+  custom tags or lyrics in your file may be lost.
+- Covers only; lyrics are not handled.
+
 ## Command-line flags
 
 | Flag | Meaning |
