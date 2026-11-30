@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Added
+- Tag songs page in the window (`gui_tag.py`): saved options, search, tick-to-apply table, edit, alternative
+  and manual search, CSV/HTML export, backup, write and iTunes sync. iTunes questions appear as dialogs.
+  Tested with stubbed lookups; not verified against real iTunes.
+- `tagger_gui.py` / `tagger_gui.bat`: Tkinter window for the cover re-sync with saved batch size and wait
+  times, progress, stop and redo. Tested with stand-in iTunes objects; not verified against real iTunes.
 - `cloud_art_sync.py` / `cloud_art_sync.bat`: batch re-add covers while songs are not downloaded, with saved
   progress. The method was confirmed on one song and an iPhone; the batch flow is tested with stand-in iTunes
   objects only.

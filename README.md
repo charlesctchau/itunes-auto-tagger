@@ -83,6 +83,35 @@ while the song is **not downloaded** does sync. To do this for many songs:
   custom tags or lyrics in your file may be lost.
 - Covers only; lyrics are not handled.
 
+## Window
+
+Double-click **`tagger_gui.bat`**. Options are saved automatically.
+
+### Tag songs
+
+1. Choose the source, date range, limit and options, then press the search button. No file is changed
+   (unless you tick the option that stamps up-to-date songs).
+2. Check the table. Matches of 70% or higher are ticked; click the first column to tick or untick.
+   Select a row to see before and after values, edit it, or switch to another match. For songs not found,
+   use manual search.
+3. Press the write button and confirm. Tags are backed up first, then written, then synced to iTunes if
+   that option is on.
+
+Backups are restored with `start_tagger.bat --restore`. Options are kept in `gui_tag_settings.json`.
+
+### Cover re-sync
+
+The same cover re-sync as above:
+
+1. Select songs in iTunes and press the first button to save their covers.
+2. In iTunes, **Remove Download** for those songs.
+3. Press the start button. Songs are processed in batches, waiting after covers are removed and again
+   after they are added back (defaults: 10 songs, 120 seconds). The wait can be skipped or stopped.
+4. **File > Library > Update Cloud Library**, then check your iPhone.
+
+To redo songs that still have no cover on the phone, select them in the list, press the redo button and
+start again. Settings are kept in `gui_settings.json`.
+
 ## Command-line flags
 
 | Flag | Meaning |

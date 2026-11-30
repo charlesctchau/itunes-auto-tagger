@@ -23,3 +23,7 @@ CLAUDE.md
 .claude/
 .vscode/
 .env
+
+# Local GUI settings
+gui_settings.json
+gui_tag_settings.json

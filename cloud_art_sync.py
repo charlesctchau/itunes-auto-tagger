@@ -79,7 +79,7 @@ def save_covers(track, folder: Path, prefix: str) -> list[str]:
 
 
 def create_job(itunes) -> tuple[Path, list[dict]] | None:
-    """Saves the covers of the currently selected songs and writes a new job."""
+    """Asks for confirmation, then saves the covers of the currently selected songs as a new job."""
     tracks = selected_tracks(itunes)
     if not tracks:
         print("[Error] Select the songs in iTunes first, then run this again.")
@@ -87,7 +87,11 @@ def create_job(itunes) -> tuple[Path, list[dict]] | None:
     print(f"{len(tracks)} song(s) selected in iTunes.")
     if input("Save their covers and start? (y/n): ").strip().lower() not in {"y", "yes"}:
         return None
+    return save_selected_covers(itunes, tracks)
 
+
+def save_selected_covers(itunes, tracks: list) -> tuple[Path, list[dict]] | None:
+    """Saves the covers of the given tracks and writes a new job. Changes nothing in iTunes."""
     folder = backup_root() / f"cloud_art_{datetime.now():%Y%m%d_%H%M%S}"
     folder.mkdir(parents=True, exist_ok=True)
     songs: list[dict] = []
@@ -189,8 +193,11 @@ def add_covers(track, folder: Path, names: list[str]) -> None:
         raise RuntimeError("iTunes shows no cover after adding it")
 
 
-def replace_covers(folder: Path, songs: list[dict], ready: dict[int, object]) -> None:
-    """Removes covers for all ready songs, pauses once, then adds them all back."""
+def replace_covers(folder: Path, songs: list[dict], ready: dict[int, object], pause=None) -> None:
+    """
+    Removes covers for all ready songs, pauses once, then adds them all back.
+    pause(message) replaces the console prompt; covers are added back even if it raises.
+    """
     print(f"\nRemoving covers from {len(ready)} song(s)...")
     touched: list[int] = []
     try:
@@ -210,7 +217,7 @@ def replace_covers(folder: Path, songs: list[dict], ready: dict[int, object]) ->
             except Exception as e:
                 print(f"  [!] {song['name']}: could not remove cover: {e}")
         if touched:
-            input("\nWait until iTunes finishes syncing, then press Enter to add the covers back: ")
+            (pause or input)("\nWait until iTunes finishes syncing, then press Enter to add the covers back: ")
     finally:
         if touched:
             print(f"Adding covers back to {len(touched)} song(s)...")
